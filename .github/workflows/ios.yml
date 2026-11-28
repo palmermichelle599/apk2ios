@@ -9,18 +9,17 @@ on:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 60
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # 固定 .NET 10 GA（10.0.100）：它对应的 iOS workload 是 18.x，匹配 macos-15 自带的 Xcode 16.x
       - name: Setup .NET 10
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '10.0.100'
+          dotnet-version: '10.0.x'
 
       - name: Show Xcode version
         run: xcodebuild -version
@@ -51,6 +50,8 @@ jobs:
           rm -rf Payload HeCai.ipa
           mkdir -p Payload
           cp -R "$APP" Payload/
+          # ad-hoc 签名（fakesign），巨魔 TrollStore 可直接安装；无巨魔时也能用 Sideloadly 自签
+          codesign --force --deep --sign - "Payload/$(basename "$APP")" || true
           zip -qry HeCai-unsigned.ipa Payload
 
       - name: Upload IPA
