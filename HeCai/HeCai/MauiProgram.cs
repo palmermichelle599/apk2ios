@@ -44,16 +44,11 @@ public static class MauiProgram
 			.ConfigureLifecycleEvents(delegate(ILifecycleBuilder events)
 			{
 #if IOS
-				events.AddiOS(delegate(Microsoft.Maui.LifecycleEvents.iOSLifecycleBuilder ios)
+				// 用 lambda 让编译器推导 iOSLifecycleBuilder 类型，避免显式类型名在部分 SDK 里解析失败
+				events.AddiOS(ios =>
 				{
-					ios.OnResignActivation(delegate(UIKit.UIApplication app)
-					{
-						LivePlayerPrefs.Save();
-					});
-					ios.DidEnterBackground(delegate(UIKit.UIApplication app)
-					{
-						LivePlayerPrefs.Save();
-					});
+					ios.OnResignActivation(app => LivePlayerPrefs.Save());
+					ios.DidEnterBackground(app => LivePlayerPrefs.Save());
 				});
 #endif
 			});
