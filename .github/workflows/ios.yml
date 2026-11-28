@@ -41,9 +41,7 @@ jobs:
             -p:CodesignEntitlements="" \
             -p:EnableCodeSigning=false \
             -p:ArchiveOnBuild=false \
-            -p:MtouchLink=None \
-            -p:TrimMode=copy \
-            -p:PublishTrimmed=false
+            -p:MtouchLink=None
 
       - name: Pack IPA
         run: |
