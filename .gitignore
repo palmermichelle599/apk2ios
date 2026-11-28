@@ -1,0 +1,21 @@
+# .NET / VS
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# IPA / 构建产物
+*.ipa
+Payload/
+*.xcarchive
+*.dSYM
+
+# 工具与临时
+ilspy/
+asm_raw/
+tools/__pycache__/
+
+# 系统
+.DS_Store
+Thumbs.db
