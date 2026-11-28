@@ -54,7 +54,7 @@ public class SplashPage : SplashPageBase
 	{
 		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		loadedInit();
+		base.loadedInit();
 		AppDeviceInfoRecordService.Instance.Record(AppTypeEnum.TiaoMa, false);
 		((UpgradeServiceBase)UpgradeService.Instance).Check(AppTypeEnum.TiaoMa, (IView)null);
 	}

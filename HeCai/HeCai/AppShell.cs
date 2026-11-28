@@ -36,7 +36,7 @@ public class AppShell : Shell
 
 	protected override void OnNavigating(ShellNavigatingEventArgs args)
 	{
-		OnNavigating(args);
+		base.OnNavigating(args);
 		ShellNavigationState target = args.Target;
 		_ = args.Current;
 		if (string.IsNullOrEmpty((target != null) ? target.Location.ToString() : null))

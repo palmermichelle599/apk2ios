@@ -7,7 +7,7 @@ public class PageBase : ContentPage
 {
 	protected override void OnAppearing()
 	{
-		OnAppearing();
+		base.OnAppearing();
 		SingleInstance<CurrentPageService>.Instance.CurrentPage = this;
 	}
 }
