@@ -40,7 +40,10 @@ jobs:
             -p:CodesignProvision="" \
             -p:CodesignEntitlements="" \
             -p:EnableCodeSigning=false \
-            -p:ArchiveOnBuild=false
+            -p:ArchiveOnBuild=false \
+            -p:MtouchLink=None \
+            -p:TrimMode=copy \
+            -p:PublishTrimmed=false
 
       - name: Pack IPA
         run: |
@@ -50,8 +53,7 @@ jobs:
           rm -rf Payload HeCai.ipa
           mkdir -p Payload
           cp -R "$APP" Payload/
-          # ad-hoc 签名（fakesign），巨魔 TrollStore 可直接安装；无巨魔时也能用 Sideloadly 自签
-          codesign --force --deep --sign - "Payload/$(basename "$APP")" || true
+          # 不做任何签名：交给 TrollStore/Sideloadly 安装时自行 fakesign
           zip -qry HeCai-unsigned.ipa Payload
 
       - name: Upload IPA
