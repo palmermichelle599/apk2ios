@@ -40,7 +40,9 @@ jobs:
             -p:CodesignProvision="" \
             -p:CodesignEntitlements="" \
             -p:EnableCodeSigning=false \
-            -p:ArchiveOnBuild=false
+            -p:ArchiveOnBuild=false \
+            -p:MtouchLink=None \
+            -p:UseInterpreter=true
 
       - name: Pack IPA
         run: |
